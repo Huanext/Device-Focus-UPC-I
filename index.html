@@ -43,6 +43,7 @@ html,body{background:#f4f1f1}
 .nav::-webkit-scrollbar{display:none}
 .nv{flex:0 0 auto;font:inherit;font-family:'Leelawadee UI','Segoe UI','Noto Sans Thai',Tahoma,sans-serif;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;cursor:pointer;white-space:nowrap}
 .nv.on{background:#fff;color:#9B0000;border-color:#fff}
+.nv.lk{text-decoration:none;background:#FFC107;color:#5a0000;border-color:#FFC107;margin-left:auto}
 .view .wrap{width:auto;max-width:100%;margin:14px auto;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:20px 20px 16px}
 .view .top{flex-wrap:wrap}
 .view .tiles{flex-wrap:wrap}
@@ -93,7 +94,7 @@ html,body{background:#f4f1f1}
   .view .foot{font-size:11px}
 }
 </style></head><body>
-<nav class=nav><button class=nv data-v="upc1">ภาพรวม UPC I</button><button class=nv data-v="a-upc-lower-northeast">Lower Northeast</button><button class=nv data-v="a-upc-upper-northeast">Upper Northeast</button><button class=nv data-v="a-upc-central-northeast">Central Northeast</button><button class=nv data-v="a-upc-upper-north">Upper North</button><button class=nv data-v="a-upc-lower-north">Lower North</button><button class=nv data-v="all">ทุกเขต</button></nav>
+<nav class=nav><button class=nv data-v="upc1">ภาพรวม UPC I</button><button class=nv data-v="a-upc-lower-northeast">Lower Northeast</button><button class=nv data-v="a-upc-upper-northeast">Upper Northeast</button><button class=nv data-v="a-upc-central-northeast">Central Northeast</button><button class=nv data-v="a-upc-upper-north">Upper North</button><button class=nv data-v="a-upc-lower-north">Lower North</button><button class=nv data-v="all">ทุกเขต</button><a class="nv lk" href="entry.html">Entry &amp; Focus ธ.ค. ›</a></nav>
 <section class=view id="v-upc1" hidden><div class=wrap>
 <div class=top><div><div class=kick>Device Focus · UPC I</div><h1>ภาพรวม <span>UPC I</span></h1></div>
 <div class=meta>Data As of <b>17/12/2026</b> · ดึงข้อมูล <b>17/12/2026 15:30</b><br>HANDSET เท่านั้น · ไม่รวม CreditNote<br>
@@ -197,7 +198,7 @@ function show(k){
   try{localStorage.setItem('df_view',k)}catch(e){}
   if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
 }
-document.querySelector('.nav').onclick=e=>{const b=e.target.closest('.nv');if(b){show(b.dataset.v);window.scrollTo(0,0);}};
+document.querySelector('.nav').onclick=e=>{const b=e.target.closest('.nv');if(b&&b.dataset.v){show(b.dataset.v);window.scrollTo(0,0);}};
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const s=document.querySelector('.view:not([hidden])');if(s)layout(s);},150)});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let first=location.hash.slice(1); if(!first){try{first=localStorage.getItem('df_view')||''}catch(e){}}
